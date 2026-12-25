@@ -1,0 +1,38 @@
+"""Point the whole test run at the test database, before any app code is imported."""
+
+import os
+
+import pytest
+from dotenv import load_dotenv
+from psycopg.conninfo import conninfo_to_dict
+
+load_dotenv()
+
+
+def database_id(url: str) -> tuple:
+    """Server + database name. Neon's pooled and direct hosts count as the same server."""
+    info = conninfo_to_dict(url)
+    return (info.get("host") or "").replace("-pooler", ""), info.get("port") or "5432", info.get("dbname")
+
+
+test_url = os.environ.get("TEST_DATABASE_URL")
+main_url = os.environ.get("DATABASE_URL")
+
+if not test_url:
+    pytest.exit("TEST_DATABASE_URL is not set, refusing to run.", returncode=1)
+if main_url and database_id(test_url) == database_id(main_url):
+    pytest.exit("TEST_DATABASE_URL is the same database as DATABASE_URL, refusing to run.", returncode=1)
+
+os.environ["DATABASE_URL"] = test_url
+
+
+@pytest.fixture(scope="session")
+def client():
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+    from scripts.init_db import create_tables
+
+    create_tables(test_url)
+    with TestClient(app) as test_client:
+        yield test_client
