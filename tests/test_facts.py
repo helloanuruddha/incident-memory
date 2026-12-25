@@ -1,31 +1,8 @@
 from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 
-import pytest
-
 from app.db import pool
 from app.memory.facts import FactChange, _apply
-
-
-@pytest.fixture
-def new_team(client):
-    """Makes teams with unique names, and removes their data after the test."""
-    teams = []
-
-    def make():
-        teams.append(f"test-{uuid4()}")
-        return teams[-1]
-
-    yield make
-    with pool.connection() as conn:
-        for team in teams:
-            conn.execute("DELETE FROM facts WHERE team_id = %s", [team])
-            conn.execute("DELETE FROM sessions WHERE team_id = %s", [team])
-
-
-@pytest.fixture
-def team(new_team):
-    return new_team()
 
 
 def change(action, value=None, attribute="runtime"):

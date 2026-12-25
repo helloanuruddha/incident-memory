@@ -8,7 +8,11 @@ class FakeLLM:
     def __init__(self):
         self.calls = []  # the messages sent in each generate() call
         self.instructions = []  # the instructions sent in each generate() call
-        self.json_reply = {"changes": []}  # what generate_json() returns
+        self.json_reply = {"changes": []}  # what the fact writer gets
+        self.summary_reply = {  # what compaction gets
+            "problem": ["checkout is down"], "tried_so_far": [], "findings": [], "decisions": [], "open_questions": []
+        }
+        self.summary_prompts = []  # what compaction sent
         self.json_failures = 0  # how many times generate_json() fails first
         self.fail = False  # set to True to act like OpenAI is down
 
@@ -23,6 +27,9 @@ class FakeLLM:
         if self.fail or self.json_failures > 0:
             self.json_failures -= 1
             raise LLMError("fake failure")
+        if schema.__name__ == "Summary":
+            self.summary_prompts.append(messages[0]["content"])
+            return schema.model_validate(self.summary_reply)
         return schema.model_validate(self.json_reply)
 
     def embed(self, text):

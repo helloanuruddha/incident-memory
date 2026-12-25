@@ -1,6 +1,7 @@
 """Point the whole test run at the test database, before any app code is imported."""
 
 import os
+from uuid import uuid4
 
 import pytest
 from dotenv import load_dotenv
@@ -36,11 +37,29 @@ def client():
     create_tables(test_url)
     with TestClient(app) as test_client:
         yield test_client
-        # Tidy up. Messages are removed together with their session.
-        from app.db import pool
 
-        with pool.connection() as conn:
-            conn.execute("DELETE FROM sessions WHERE team_id = 'test-team'")
+
+@pytest.fixture
+def new_team(client):
+    """Makes teams with unique names, and removes their data after the test."""
+    teams = []
+
+    def make():
+        teams.append(f"test-{uuid4()}")
+        return teams[-1]
+
+    yield make
+    from app.db import pool
+
+    with pool.connection() as conn:
+        for team in teams:
+            conn.execute("DELETE FROM facts WHERE team_id = %s", [team])
+            conn.execute("DELETE FROM sessions WHERE team_id = %s", [team])
+
+
+@pytest.fixture
+def team(new_team):
+    return new_team()
 
 
 @pytest.fixture(autouse=True)

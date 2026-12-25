@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from app import chat
 from app.db import pool
 from app.llm import LLMError
-from app.memory import facts
+from app.memory import compact, facts
 
 logger = logging.getLogger(__name__)
 
@@ -57,9 +57,10 @@ def send_message(session_id: UUID, body: NewMessage, background: BackgroundTasks
     turn = chat.reply(session_id, body.message)
     if turn is None:
         raise HTTPException(status_code=404, detail="Session not found")
-    # Runs after the reply is sent, so the user does not wait for it
+    # These run after the reply is sent, one after the other, so the user does not wait
     background.add_task(facts.update_facts, turn.team_id, turn.message_id)
-    return {"reply": turn.answer, "memories_used": {"facts": turn.facts_used}}
+    background.add_task(compact.compact_if_needed, session_id)
+    return {"reply": turn.answer, "memories_used": {"facts": turn.facts_used, "summary": turn.summary_used}}
 
 
 @app.get("/teams/{team_id}/facts")
