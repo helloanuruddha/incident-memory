@@ -4,13 +4,14 @@ import logging
 from contextlib import asynccontextmanager
 from uuid import UUID
 
-from fastapi import FastAPI, HTTPException
+from fastapi import BackgroundTasks, FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from app import chat
 from app.db import pool
 from app.llm import LLMError
+from app.memory import facts
 
 logger = logging.getLogger(__name__)
 
@@ -52,8 +53,22 @@ def create_session(body: NewSession):
 
 
 @app.post("/sessions/{session_id}/chat")
-def send_message(session_id: UUID, body: NewMessage):
-    answer = chat.reply(session_id, body.message)
-    if answer is None:
+def send_message(session_id: UUID, body: NewMessage, background: BackgroundTasks):
+    turn = chat.reply(session_id, body.message)
+    if turn is None:
         raise HTTPException(status_code=404, detail="Session not found")
-    return {"reply": answer}
+    # Runs after the reply is sent, so the user does not wait for it
+    background.add_task(facts.update_facts, turn.team_id, turn.message_id)
+    return {"reply": turn.answer, "memories_used": {"facts": turn.facts_used}}
+
+
+@app.get("/teams/{team_id}/facts")
+def list_facts(team_id: str):
+    with pool.connection() as conn:
+        return facts.current_facts(conn, team_id)
+
+
+@app.delete("/teams/{team_id}/facts/{fact_id}", status_code=204)
+def delete_fact(team_id: str, fact_id: int):
+    if not facts.delete_fact(team_id, fact_id):
+        raise HTTPException(status_code=404, detail="Fact not found")

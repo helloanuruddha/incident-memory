@@ -7,17 +7,21 @@ from app.llm import LLMError
 class FakeLLM:
     def __init__(self):
         self.calls = []  # the messages sent in each generate() call
-        self.json_reply = None  # what generate_json() returns
+        self.instructions = []  # the instructions sent in each generate() call
+        self.json_reply = {"changes": []}  # what generate_json() returns
+        self.json_failures = 0  # how many times generate_json() fails first
         self.fail = False  # set to True to act like OpenAI is down
 
     def generate(self, instructions, messages):
         if self.fail:
             raise LLMError("fake failure")
         self.calls.append(messages)
+        self.instructions.append(instructions)
         return f"fake reply {len(self.calls)}"
 
     def generate_json(self, instructions, messages, schema):
-        if self.fail:
+        if self.fail or self.json_failures > 0:
+            self.json_failures -= 1
             raise LLMError("fake failure")
         return schema.model_validate(self.json_reply)
 

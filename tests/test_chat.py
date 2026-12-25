@@ -13,7 +13,7 @@ def say(client, session_id, message):
 
 def test_same_session_sends_earlier_messages(client, fake_llm):
     session = start(client)
-    assert say(client, session, "payments-api is down").json() == {"reply": "fake reply 1"}
+    assert say(client, session, "payments-api is down").json()["reply"] == "fake reply 1"
     say(client, session, "what did I just say?")
     assert fake_llm.calls[-1] == [
         {"role": "user", "content": "payments-api is down"},
