@@ -36,3 +36,20 @@ def client():
     create_tables(test_url)
     with TestClient(app) as test_client:
         yield test_client
+        # Tidy up. Messages are removed together with their session.
+        from app.db import pool
+
+        with pool.connection() as conn:
+            conn.execute("DELETE FROM sessions WHERE team_id = 'test-team'")
+
+
+@pytest.fixture(autouse=True)
+def fake_llm(monkeypatch):
+    """Used by every test automatically, so no test can call the paid API."""
+    from app import llm
+    from tests.fake_llm import FakeLLM
+
+    fake = FakeLLM()
+    for name in ("generate", "generate_json", "embed"):
+        monkeypatch.setattr(llm, name, getattr(fake, name))
+    return fake

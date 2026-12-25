@@ -16,3 +16,9 @@ def required(name: str) -> str:
 
 
 DATABASE_URL = required("DATABASE_URL")
+
+# Checked in llm.py when first used, so tests and CI can run without a key.
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY")
+CHAT_MODEL = os.environ.get("CHAT_MODEL") or "gpt-6-luna"
+EMBED_MODEL = os.environ.get("EMBED_MODEL") or "text-embedding-3-small"
+EMBED_DIM = int(os.environ.get("EMBED_DIM") or 768)
