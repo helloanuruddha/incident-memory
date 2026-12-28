@@ -17,12 +17,14 @@ Built in 2-3 days with Claude CLI.
 - [x] Step 5: save and search incidents
 - [x] Step 6: evaluation
 - [x] Step 7: README and CI
-- [ ] Step 8: final check
+- [x] Step 8: final check
 - [ ] After step 8: go through the evaluation again in detail, until every part of it is clear
+- [ ] Step 9: public demo (9a, 9b, 9c)
 
 ### Start here next time
 
-1. Finish step 8: explain each file without notes, add GitHub topics, pin the repo.
+1. Go through the evaluation again in detail, until every part of it is clear.
+2. Then start step 9a.
 
 ### Decisions made while building
 
@@ -45,12 +47,13 @@ Built in 2-3 days with Claude CLI.
 
 | Build | Do not build |
 |---|---|
-| Chat API with 4 memory layers | Web UI |
-| Fact writer: add, update, delete, ignore | Login / user accounts |
+| Chat API with 4 memory layers | Full web app |
+| Fact writer: add, update, delete, ignore | User accounts or sign-up (the demo has one shared password) |
 | Compaction with rolling summary | Reranker |
 | Hybrid search + RRF + recency | Redis, Celery, job queue |
 | Evaluation: 3 modes compared | LangChain, LangGraph or a memory library |
 | README, tests, CI | Kubernetes, Terraform |
+| Small public demo: one page, with a shared password and limits (step 9) | |
 
 If an idea is not in the left column, it goes under "Future work" in the README.
 
@@ -437,8 +440,83 @@ Limitations to state openly:
 
 - [x] `git log --all --full-history -- .env` prints nothing
 - [x] No real company names, services or incidents
-- [ ] You can explain each file without looking at notes
-- [ ] The repo has a description and topics, and is pinned on your GitHub profile
+- [x] You can explain each file without looking at notes
+- [x] The repo has a description and topics, and is pinned on your GitHub profile
+
+#### Step 9. Public demo
+
+**Goal:** in an interview, open one link, give the interviewer a username and password, and show the assistant remembering a change across sessions, without risking the OpenAI credit or another visitor's data.
+
+Build one part at a time. Stop after each part for review.
+
+**Decisions**
+
+| Question | Choice | Why |
+|---|---|---|
+| Who can open it? | Anyone with one shared username and password, using HTTP Basic Auth | Keeps strangers and bots away from the OpenAI credit. The browser shows the login box, so there is no login page or user table to build |
+| Who is the visitor? | A random team id in a secure, `HttpOnly` cookie | Interviewers share one login, so the cookie keeps their chats apart. Nobody can choose or guess another team |
+| How is cost limited? | The password, a daily limit for the whole demo, and prepaid OpenAI credit | The daily limit still protects the credit if the password is passed on |
+| When are facts saved? | Still after the reply, with Cloud Run's CPU always on (`--no-cpu-throttling`) | By default the CPU is cut after the reply, and the fact writer could stall |
+| What is the page made with? | One static HTML file, served by FastAPI | No build tools and no second app to deploy |
+| Which database? | A separate Neon database, `incident_memory_demo` | Visitors never touch the development or test data |
+
+##### Step 9a. Demo mode and limits
+
+> Do step 9a only: a DEMO_MODE setting, off by default, with the shared password, the visitor cookie and the limits. With it off, the API must behave exactly as it does now. Test with FakeLLM.
+
+- Every route except `/health` asks for the username and password. `/health` stays open for the deploy check
+- `DEMO_USERNAME` and `DEMO_PASSWORD` come from settings and are compared with `secrets.compare_digest`. In demo mode the app refuses to start if either is missing
+- The team comes from the cookie, never from the request
+- A session that belongs to another visitor returns 404
+- `/teams/{team_id}/...` and `/docs` are turned off. The page uses its own routes, which read the team from the cookie
+- First limits, kept in settings: 500 characters per message, 200 messages per day in total
+- Closing an incident also calls the LLM, so it counts as a message
+- The daily counter lives in a new `demo_usage` table and goes up in one SQL statement **before** the LLM call, so requests at the same time cannot pass the limit
+- Over the limit: status 429 with a friendly message
+- A new visitor gets 3 made-up past incidents, with embeddings saved in the repo, so a visit costs nothing until the first message
+
+**Done when:** tests show that a missing or wrong password gets 401, that visitors cannot see each other's data, that the daily limit holds when requests arrive together, and that all old tests still pass.
+
+##### Step 9b. The page
+
+> Do step 9b only: app/static/index.html, one page in plain HTML, CSS and JavaScript, served at / in demo mode.
+
+- Left: the chat, with "New session" and "Close incident" buttons
+- Right: current facts, and the memories used for the last reply
+- Facts are saved after the reply, so the page checks for changes for a few seconds and shows "saving memory..."
+- Example messages to click, so an interviewer does not have to invent one
+- A note: demo with made-up data, do not enter real information. A link to the repo
+- Show all user and model text as plain text, never as HTML, so a message cannot run code in the page
+- Works on a phone
+
+**Done when:** on the local app, "runs on Cloud Run", a new session with "moved to GKE", and a third session answers "GKE", with the facts panel showing the change.
+
+##### Step 9c. Deploy
+
+> Do step 9c only: Dockerfile and .github/workflows/deploy.yml, following the working setup of incident-copilot. Docker runs only in GitHub Actions, never on this machine. Deploy only after the tests pass.
+
+By hand first:
+
+- [ ] Create the `incident_memory_demo` database in Neon
+- [ ] Create a separate OpenAI project and key for the demo, with a small prepaid credit and auto-recharge off
+- [ ] Choose a username and a long random password for the demo
+- [ ] Put the key, the database URL and the demo password in Google Secret Manager
+- [ ] Allow this repo to deploy with Workload Identity Federation, and add the GitHub repository variables
+
+Cloud Run settings: 0 to 1 instances, 512 MB, CPU always on, `DEMO_MODE=true`, secrets from Secret Manager. A check of `/health` runs after each deploy.
+
+Then:
+
+- [ ] Check that the public link does not open without the password
+- [ ] Try the full example on the public link, from a phone and a private browser window
+- [ ] Check on the public link that the limit message appears
+- [ ] Add the link, the video and "ask me for access" to the README, never the password
+- [ ] Change the portfolio card to "Live" and add the demo link and the video
+- [ ] Record a one-minute video of the demo, for people without the password and as a backup for interviews
+
+**Done when:** a new visitor with the password can finish the example on the public link without help.
+
+**Known limits:** the first visit after a quiet time is slow, because Cloud Run and Neon both sleep. Open the link a few minutes before an interview. People without the password can only watch the video. Change the password after an interview if needed.
 
 ---
 
