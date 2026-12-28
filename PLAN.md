@@ -16,13 +16,13 @@ Built in 2-3 days with Claude CLI.
 - [x] Step 4: compaction
 - [x] Step 5: save and search incidents
 - [x] Step 6: evaluation
-- [ ] Step 7: README and CI
+- [x] Step 7: README and CI
 - [ ] Step 8: final check
 - [ ] After step 8: go through the evaluation again in detail, until every part of it is clear
 
 ### Start here next time
 
-1. Start step 7.
+1. Start step 8.
 
 ### Decisions made while building
 
