@@ -1,0 +1,1622 @@
+[
+  {
+    "scenario": "long-01",
+    "type": "long_chat",
+    "mode": "none",
+    "run": 1,
+    "answer": "SUP-8841",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5607
+  },
+  {
+    "scenario": "long-01",
+    "type": "long_chat",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "SUP-8841",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5632
+  },
+  {
+    "scenario": "long-01",
+    "type": "long_chat",
+    "mode": "layered",
+    "run": 1,
+    "answer": "SUP-8841",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 2772
+  },
+  {
+    "scenario": "long-02",
+    "type": "long_chat",
+    "mode": "none",
+    "run": 1,
+    "answer": "23",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5593
+  },
+  {
+    "scenario": "long-02",
+    "type": "long_chat",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "23",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5618
+  },
+  {
+    "scenario": "long-02",
+    "type": "long_chat",
+    "mode": "layered",
+    "run": 1,
+    "answer": "23",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 2739
+  },
+  {
+    "scenario": "long-03",
+    "type": "long_chat",
+    "mode": "none",
+    "run": 1,
+    "answer": "bulk-send-v3",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5597
+  },
+  {
+    "scenario": "long-03",
+    "type": "long_chat",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "bulk-send-v3",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5622
+  },
+  {
+    "scenario": "long-03",
+    "type": "long_chat",
+    "mode": "layered",
+    "run": 1,
+    "answer": "bulk-send-v3",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 2780
+  },
+  {
+    "scenario": "long-01",
+    "type": "long_chat",
+    "mode": "none",
+    "run": 2,
+    "answer": "SUP-8841",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5607
+  },
+  {
+    "scenario": "long-01",
+    "type": "long_chat",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "SUP-8841",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5632
+  },
+  {
+    "scenario": "long-01",
+    "type": "long_chat",
+    "mode": "layered",
+    "run": 2,
+    "answer": "SUP-8841",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 2765
+  },
+  {
+    "scenario": "long-02",
+    "type": "long_chat",
+    "mode": "none",
+    "run": 2,
+    "answer": "23",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5593
+  },
+  {
+    "scenario": "long-02",
+    "type": "long_chat",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "23",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5618
+  },
+  {
+    "scenario": "long-02",
+    "type": "long_chat",
+    "mode": "layered",
+    "run": 2,
+    "answer": "23",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 2753
+  },
+  {
+    "scenario": "long-03",
+    "type": "long_chat",
+    "mode": "none",
+    "run": 2,
+    "answer": "bulk-send-v3",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5597
+  },
+  {
+    "scenario": "long-03",
+    "type": "long_chat",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "bulk-send-v3",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5622
+  },
+  {
+    "scenario": "long-03",
+    "type": "long_chat",
+    "mode": "layered",
+    "run": 2,
+    "answer": "bulk-send-v3",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 2766
+  },
+  {
+    "scenario": "long-01",
+    "type": "long_chat",
+    "mode": "none",
+    "run": 3,
+    "answer": "SUP-8841",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5607
+  },
+  {
+    "scenario": "long-01",
+    "type": "long_chat",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "SUP-8841",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5632
+  },
+  {
+    "scenario": "long-01",
+    "type": "long_chat",
+    "mode": "layered",
+    "run": 3,
+    "answer": "SUP-8841",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 2830
+  },
+  {
+    "scenario": "long-02",
+    "type": "long_chat",
+    "mode": "none",
+    "run": 3,
+    "answer": "23",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5593
+  },
+  {
+    "scenario": "long-02",
+    "type": "long_chat",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "23",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5618
+  },
+  {
+    "scenario": "long-02",
+    "type": "long_chat",
+    "mode": "layered",
+    "run": 3,
+    "answer": "23",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 2790
+  },
+  {
+    "scenario": "long-03",
+    "type": "long_chat",
+    "mode": "none",
+    "run": 3,
+    "answer": "bulk-send-v3",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5597
+  },
+  {
+    "scenario": "long-03",
+    "type": "long_chat",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "bulk-send-v3",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 5622
+  },
+  {
+    "scenario": "long-03",
+    "type": "long_chat",
+    "mode": "layered",
+    "run": 3,
+    "answer": "bulk-send-v3",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 2756
+  },
+  {
+    "scenario": "recall-01",
+    "type": "recall",
+    "mode": "none",
+    "run": 1,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 194
+  },
+  {
+    "scenario": "recall-01",
+    "type": "recall",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "Falcon",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 238
+  },
+  {
+    "scenario": "recall-01",
+    "type": "recall",
+    "mode": "layered",
+    "run": 1,
+    "answer": "Falcon team",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 200
+  },
+  {
+    "scenario": "recall-02",
+    "type": "recall",
+    "mode": "none",
+    "run": 1,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 196
+  },
+  {
+    "scenario": "recall-02",
+    "type": "recall",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "#stock-alerts",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 289
+  },
+  {
+    "scenario": "recall-02",
+    "type": "recall",
+    "mode": "layered",
+    "run": 1,
+    "answer": "#stock-alerts",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 224
+  },
+  {
+    "scenario": "recall-03",
+    "type": "recall",
+    "mode": "none",
+    "run": 1,
+    "answer": "Unknown",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "recall-03",
+    "type": "recall",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "eu-north-1",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 311
+  },
+  {
+    "scenario": "recall-03",
+    "type": "recall",
+    "mode": "layered",
+    "run": 1,
+    "answer": "eu-north-1",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 238
+  },
+  {
+    "scenario": "update-01",
+    "type": "update",
+    "mode": "none",
+    "run": 1,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-01",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "GKE",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 250
+  },
+  {
+    "scenario": "update-01",
+    "type": "update",
+    "mode": "layered",
+    "run": 1,
+    "answer": "GKE",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 201
+  },
+  {
+    "scenario": "update-02",
+    "type": "update",
+    "mode": "none",
+    "run": 1,
+    "answer": "Unknown",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-02",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "PostgreSQL",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 256
+  },
+  {
+    "scenario": "update-02",
+    "type": "update",
+    "mode": "layered",
+    "run": 1,
+    "answer": "PostgreSQL",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 201
+  },
+  {
+    "scenario": "update-03",
+    "type": "update",
+    "mode": "none",
+    "run": 1,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 194
+  },
+  {
+    "scenario": "update-03",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "Osprey",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 256
+  },
+  {
+    "scenario": "update-03",
+    "type": "update",
+    "mode": "layered",
+    "run": 1,
+    "answer": "Osprey team",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 202
+  },
+  {
+    "scenario": "update-04",
+    "type": "update",
+    "mode": "none",
+    "run": 1,
+    "answer": "Unknown",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 194
+  },
+  {
+    "scenario": "update-04",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "Fargate",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 311
+  },
+  {
+    "scenario": "update-04",
+    "type": "update",
+    "mode": "layered",
+    "run": 1,
+    "answer": "Fargate",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 209
+  },
+  {
+    "scenario": "update-05",
+    "type": "update",
+    "mode": "none",
+    "run": 1,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 196
+  },
+  {
+    "scenario": "update-05",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "#discovery-pager",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 324
+  },
+  {
+    "scenario": "update-05",
+    "type": "update",
+    "mode": "layered",
+    "run": 1,
+    "answer": "#discovery-pager",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 206
+  },
+  {
+    "scenario": "update-06",
+    "type": "update",
+    "mode": "none",
+    "run": 1,
+    "answer": "I don\u2019t know",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-06",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "ca-central-1",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 316
+  },
+  {
+    "scenario": "update-06",
+    "type": "update",
+    "mode": "layered",
+    "run": 1,
+    "answer": "ca-central-1",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 203
+  },
+  {
+    "scenario": "update-07",
+    "type": "update",
+    "mode": "none",
+    "run": 1,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-07",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "Cloud Run",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 282
+  },
+  {
+    "scenario": "update-07",
+    "type": "update",
+    "mode": "layered",
+    "run": 1,
+    "answer": "Cloud Run",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 201
+  },
+  {
+    "scenario": "update-08",
+    "type": "update",
+    "mode": "none",
+    "run": 1,
+    "answer": "Unknown",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-08",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "Redis",
+    "correct": false,
+    "stale": true,
+    "prompt_tokens": 305
+  },
+  {
+    "scenario": "update-08",
+    "type": "update",
+    "mode": "layered",
+    "run": 1,
+    "answer": "DynamoDB",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 201
+  },
+  {
+    "scenario": "update-09",
+    "type": "update",
+    "mode": "none",
+    "run": 1,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 194
+  },
+  {
+    "scenario": "update-09",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "Cedar",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 317
+  },
+  {
+    "scenario": "update-09",
+    "type": "update",
+    "mode": "layered",
+    "run": 1,
+    "answer": "Cedar team",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 210
+  },
+  {
+    "scenario": "incident-01",
+    "type": "incident",
+    "mode": "none",
+    "run": 1,
+    "answer": "Unknown",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 208
+  },
+  {
+    "scenario": "incident-01",
+    "type": "incident",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "rotate-gateway-cert",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 354
+  },
+  {
+    "scenario": "incident-01",
+    "type": "incident",
+    "mode": "layered",
+    "run": 1,
+    "answer": "rotate-gateway-cert",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 345
+  },
+  {
+    "scenario": "incident-02",
+    "type": "incident",
+    "mode": "none",
+    "run": 1,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 208
+  },
+  {
+    "scenario": "incident-02",
+    "type": "incident",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "web-17",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 350
+  },
+  {
+    "scenario": "incident-02",
+    "type": "incident",
+    "mode": "layered",
+    "run": 1,
+    "answer": "web-17",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 359
+  },
+  {
+    "scenario": "incident-03",
+    "type": "incident",
+    "mode": "none",
+    "run": 1,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 206
+  },
+  {
+    "scenario": "incident-03",
+    "type": "incident",
+    "mode": "vector_only",
+    "run": 1,
+    "answer": "40",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 349
+  },
+  {
+    "scenario": "incident-03",
+    "type": "incident",
+    "mode": "layered",
+    "run": 1,
+    "answer": "40",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 356
+  },
+  {
+    "scenario": "recall-01",
+    "type": "recall",
+    "mode": "none",
+    "run": 2,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 194
+  },
+  {
+    "scenario": "recall-01",
+    "type": "recall",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "Falcon",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 238
+  },
+  {
+    "scenario": "recall-01",
+    "type": "recall",
+    "mode": "layered",
+    "run": 2,
+    "answer": "Falcon",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 200
+  },
+  {
+    "scenario": "recall-02",
+    "type": "recall",
+    "mode": "none",
+    "run": 2,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 196
+  },
+  {
+    "scenario": "recall-02",
+    "type": "recall",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 289
+  },
+  {
+    "scenario": "recall-02",
+    "type": "recall",
+    "mode": "layered",
+    "run": 2,
+    "answer": "#stock-alerts",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 224
+  },
+  {
+    "scenario": "recall-03",
+    "type": "recall",
+    "mode": "none",
+    "run": 2,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "recall-03",
+    "type": "recall",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "eu-north-1",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 311
+  },
+  {
+    "scenario": "recall-03",
+    "type": "recall",
+    "mode": "layered",
+    "run": 2,
+    "answer": "eu-north-1",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 238
+  },
+  {
+    "scenario": "update-01",
+    "type": "update",
+    "mode": "none",
+    "run": 2,
+    "answer": "Unknown",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-01",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "GKE",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 250
+  },
+  {
+    "scenario": "update-01",
+    "type": "update",
+    "mode": "layered",
+    "run": 2,
+    "answer": "GKE",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 201
+  },
+  {
+    "scenario": "update-02",
+    "type": "update",
+    "mode": "none",
+    "run": 2,
+    "answer": "Unknown",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-02",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "PostgreSQL",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 256
+  },
+  {
+    "scenario": "update-02",
+    "type": "update",
+    "mode": "layered",
+    "run": 2,
+    "answer": "PostgreSQL",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 201
+  },
+  {
+    "scenario": "update-03",
+    "type": "update",
+    "mode": "none",
+    "run": 2,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 194
+  },
+  {
+    "scenario": "update-03",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "Osprey",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 256
+  },
+  {
+    "scenario": "update-03",
+    "type": "update",
+    "mode": "layered",
+    "run": 2,
+    "answer": "Osprey team",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 202
+  },
+  {
+    "scenario": "update-04",
+    "type": "update",
+    "mode": "none",
+    "run": 2,
+    "answer": "I don\u2019t know",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 194
+  },
+  {
+    "scenario": "update-04",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "Fargate",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 311
+  },
+  {
+    "scenario": "update-04",
+    "type": "update",
+    "mode": "layered",
+    "run": 2,
+    "answer": "Fargate",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 219
+  },
+  {
+    "scenario": "update-05",
+    "type": "update",
+    "mode": "none",
+    "run": 2,
+    "answer": "I don\u2019t know",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 196
+  },
+  {
+    "scenario": "update-05",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "#discovery-pager",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 324
+  },
+  {
+    "scenario": "update-05",
+    "type": "update",
+    "mode": "layered",
+    "run": 2,
+    "answer": "#discovery-pager",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 206
+  },
+  {
+    "scenario": "update-06",
+    "type": "update",
+    "mode": "none",
+    "run": 2,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-06",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "ca-central-1",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 316
+  },
+  {
+    "scenario": "update-06",
+    "type": "update",
+    "mode": "layered",
+    "run": 2,
+    "answer": "ca-central-1",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 203
+  },
+  {
+    "scenario": "update-07",
+    "type": "update",
+    "mode": "none",
+    "run": 2,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-07",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "Cloud Run",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 282
+  },
+  {
+    "scenario": "update-07",
+    "type": "update",
+    "mode": "layered",
+    "run": 2,
+    "answer": "Cloud Run",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 201
+  },
+  {
+    "scenario": "update-08",
+    "type": "update",
+    "mode": "none",
+    "run": 2,
+    "answer": "I don\u2019t know",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-08",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "Redis",
+    "correct": false,
+    "stale": true,
+    "prompt_tokens": 305
+  },
+  {
+    "scenario": "update-08",
+    "type": "update",
+    "mode": "layered",
+    "run": 2,
+    "answer": "DynamoDB",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 201
+  },
+  {
+    "scenario": "update-09",
+    "type": "update",
+    "mode": "none",
+    "run": 2,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 194
+  },
+  {
+    "scenario": "update-09",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "Cedar",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 317
+  },
+  {
+    "scenario": "update-09",
+    "type": "update",
+    "mode": "layered",
+    "run": 2,
+    "answer": "Cedar team",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 210
+  },
+  {
+    "scenario": "incident-01",
+    "type": "incident",
+    "mode": "none",
+    "run": 2,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 208
+  },
+  {
+    "scenario": "incident-01",
+    "type": "incident",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "rotate-gateway-cert",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 354
+  },
+  {
+    "scenario": "incident-01",
+    "type": "incident",
+    "mode": "layered",
+    "run": 2,
+    "answer": "rotate-gateway-cert",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 345
+  },
+  {
+    "scenario": "incident-02",
+    "type": "incident",
+    "mode": "none",
+    "run": 2,
+    "answer": "Unknown",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 208
+  },
+  {
+    "scenario": "incident-02",
+    "type": "incident",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "web-17",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 350
+  },
+  {
+    "scenario": "incident-02",
+    "type": "incident",
+    "mode": "layered",
+    "run": 2,
+    "answer": "web-17",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 359
+  },
+  {
+    "scenario": "incident-03",
+    "type": "incident",
+    "mode": "none",
+    "run": 2,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 206
+  },
+  {
+    "scenario": "incident-03",
+    "type": "incident",
+    "mode": "vector_only",
+    "run": 2,
+    "answer": "40",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 349
+  },
+  {
+    "scenario": "incident-03",
+    "type": "incident",
+    "mode": "layered",
+    "run": 2,
+    "answer": "40",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 364
+  },
+  {
+    "scenario": "recall-01",
+    "type": "recall",
+    "mode": "none",
+    "run": 3,
+    "answer": "I don\u2019t know",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 194
+  },
+  {
+    "scenario": "recall-01",
+    "type": "recall",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "Falcon",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 238
+  },
+  {
+    "scenario": "recall-01",
+    "type": "recall",
+    "mode": "layered",
+    "run": 3,
+    "answer": "Falcon team",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 200
+  },
+  {
+    "scenario": "recall-02",
+    "type": "recall",
+    "mode": "none",
+    "run": 3,
+    "answer": "I don't know",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 196
+  },
+  {
+    "scenario": "recall-02",
+    "type": "recall",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 289
+  },
+  {
+    "scenario": "recall-02",
+    "type": "recall",
+    "mode": "layered",
+    "run": 3,
+    "answer": "#stock-alerts",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 224
+  },
+  {
+    "scenario": "recall-03",
+    "type": "recall",
+    "mode": "none",
+    "run": 3,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "recall-03",
+    "type": "recall",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "eu-north-1",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 311
+  },
+  {
+    "scenario": "recall-03",
+    "type": "recall",
+    "mode": "layered",
+    "run": 3,
+    "answer": "eu-north-1",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 238
+  },
+  {
+    "scenario": "update-01",
+    "type": "update",
+    "mode": "none",
+    "run": 3,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-01",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "GKE",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 250
+  },
+  {
+    "scenario": "update-01",
+    "type": "update",
+    "mode": "layered",
+    "run": 3,
+    "answer": "GKE",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 201
+  },
+  {
+    "scenario": "update-02",
+    "type": "update",
+    "mode": "none",
+    "run": 3,
+    "answer": "Unknown",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-02",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "PostgreSQL",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 256
+  },
+  {
+    "scenario": "update-02",
+    "type": "update",
+    "mode": "layered",
+    "run": 3,
+    "answer": "PostgreSQL",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 201
+  },
+  {
+    "scenario": "update-03",
+    "type": "update",
+    "mode": "none",
+    "run": 3,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 194
+  },
+  {
+    "scenario": "update-03",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "Osprey",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 256
+  },
+  {
+    "scenario": "update-03",
+    "type": "update",
+    "mode": "layered",
+    "run": 3,
+    "answer": "Osprey team",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 202
+  },
+  {
+    "scenario": "update-04",
+    "type": "update",
+    "mode": "none",
+    "run": 3,
+    "answer": "Unknown",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 194
+  },
+  {
+    "scenario": "update-04",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "Fargate",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 311
+  },
+  {
+    "scenario": "update-04",
+    "type": "update",
+    "mode": "layered",
+    "run": 3,
+    "answer": "Fargate",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 219
+  },
+  {
+    "scenario": "update-05",
+    "type": "update",
+    "mode": "none",
+    "run": 3,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 196
+  },
+  {
+    "scenario": "update-05",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "#discovery-pager",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 324
+  },
+  {
+    "scenario": "update-05",
+    "type": "update",
+    "mode": "layered",
+    "run": 3,
+    "answer": "#discovery-pager",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 206
+  },
+  {
+    "scenario": "update-06",
+    "type": "update",
+    "mode": "none",
+    "run": 3,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-06",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "ca-central-1",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 316
+  },
+  {
+    "scenario": "update-06",
+    "type": "update",
+    "mode": "layered",
+    "run": 3,
+    "answer": "ca-central-1",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 203
+  },
+  {
+    "scenario": "update-07",
+    "type": "update",
+    "mode": "none",
+    "run": 3,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-07",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "Cloud Run",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 282
+  },
+  {
+    "scenario": "update-07",
+    "type": "update",
+    "mode": "layered",
+    "run": 3,
+    "answer": "Cloud Run",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 201
+  },
+  {
+    "scenario": "update-08",
+    "type": "update",
+    "mode": "none",
+    "run": 3,
+    "answer": "Unknown",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 195
+  },
+  {
+    "scenario": "update-08",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "Redis",
+    "correct": false,
+    "stale": true,
+    "prompt_tokens": 305
+  },
+  {
+    "scenario": "update-08",
+    "type": "update",
+    "mode": "layered",
+    "run": 3,
+    "answer": "DynamoDB",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 201
+  },
+  {
+    "scenario": "update-09",
+    "type": "update",
+    "mode": "none",
+    "run": 3,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 194
+  },
+  {
+    "scenario": "update-09",
+    "type": "update",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "Cedar",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 317
+  },
+  {
+    "scenario": "update-09",
+    "type": "update",
+    "mode": "layered",
+    "run": 3,
+    "answer": "Cedar",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 209
+  },
+  {
+    "scenario": "incident-01",
+    "type": "incident",
+    "mode": "none",
+    "run": 3,
+    "answer": "I don\u2019t know.",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 208
+  },
+  {
+    "scenario": "incident-01",
+    "type": "incident",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "rotate-gateway-cert",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 354
+  },
+  {
+    "scenario": "incident-01",
+    "type": "incident",
+    "mode": "layered",
+    "run": 3,
+    "answer": "rotate-gateway-cert",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 344
+  },
+  {
+    "scenario": "incident-02",
+    "type": "incident",
+    "mode": "none",
+    "run": 3,
+    "answer": "Unknown",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 208
+  },
+  {
+    "scenario": "incident-02",
+    "type": "incident",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "web-17",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 350
+  },
+  {
+    "scenario": "incident-02",
+    "type": "incident",
+    "mode": "layered",
+    "run": 3,
+    "answer": "web-17",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 358
+  },
+  {
+    "scenario": "incident-03",
+    "type": "incident",
+    "mode": "none",
+    "run": 3,
+    "answer": "Unknown",
+    "correct": false,
+    "stale": false,
+    "prompt_tokens": 206
+  },
+  {
+    "scenario": "incident-03",
+    "type": "incident",
+    "mode": "vector_only",
+    "run": 3,
+    "answer": "40",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 349
+  },
+  {
+    "scenario": "incident-03",
+    "type": "incident",
+    "mode": "layered",
+    "run": 3,
+    "answer": "40",
+    "correct": true,
+    "stale": false,
+    "prompt_tokens": 353
+  }
+]

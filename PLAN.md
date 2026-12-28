@@ -15,13 +15,14 @@ Built in 2-3 days with Claude CLI.
 - [x] Step 3: fact writer
 - [x] Step 4: compaction
 - [x] Step 5: save and search incidents
-- [ ] Step 6: evaluation
+- [x] Step 6: evaluation
 - [ ] Step 7: README and CI
 - [ ] Step 8: final check
+- [ ] After step 8: go through the evaluation again in detail, until every part of it is clear
 
 ### Start here next time
 
-1. Start step 6.
+1. Start step 7.
 
 ### Decisions made while building
 
@@ -32,6 +33,8 @@ Built in 2-3 days with Claude CLI.
 
 ### Known limits, for the README
 
+- The 11% stale answers of `vector_only` come from one scenario of nine (`update-08`), and past incidents were a tie between `vector_only` and `layered`.
+- The evaluation uses fixed "Noted." replies in the scripted chats, and its token numbers leave out the memory writing.
 - Incident search uses only the latest message, so "has this happened before?" works less well than naming the error.
 - Search returns up to 3 incidents even when none match. The prompt tells the model to ignore unrelated ones.
 - The last 10 messages are always sent in full, so very long pastes can go over the token limit.

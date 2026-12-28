@@ -1,5 +1,6 @@
 """The only file that talks to the LLM provider (OpenAI)."""
 
+from contextvars import ContextVar
 from functools import cache
 
 import openai
@@ -13,6 +14,9 @@ CHAT_OPTIONS = {
     "reasoning": {"effort": "low"},  # quick answers
     "store": False,  # our database is the memory, so OpenAI does not need to keep a copy
 }
+
+# Size of the last generate() prompt. The evaluation reads it. Each thread has its own value.
+prompt_tokens: ContextVar[int] = ContextVar("prompt_tokens", default=0)
 
 
 class LLMError(Exception):
@@ -34,6 +38,7 @@ def generate(instructions: str, messages: list[dict]) -> str:
         raise LLMError(f"Chat call failed: {type(exc).__name__}") from exc
     if response.status != "completed" or not response.output_text:
         raise LLMError(f"No usable reply, status: {response.status}")
+    prompt_tokens.set(response.usage.input_tokens if response.usage else 0)
     return response.output_text
 
 
