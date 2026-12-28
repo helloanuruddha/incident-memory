@@ -22,7 +22,7 @@ Built in 2-3 days with Claude CLI.
 
 ### Start here next time
 
-1. Start step 8.
+1. Finish step 8: explain each file without notes, add GitHub topics, pin the repo.
 
 ### Decisions made while building
 
@@ -202,7 +202,7 @@ The chat reply includes `memories_used`, so a demo shows *why* the assistant ans
 1. Do **one step at a time**. Never ask it to build the whole plan.
 2. Start each step in plan mode (press `Shift+Tab` until it shows) and read the plan before approving.
 3. Run the "Done when" check yourself.
-4. Read the diff. You must be able to explain every line in an interview.
+4. Read the diff. You must be able to explain every line.
 5. Commit, then run `/clear` before the next step.
 
 ### `CLAUDE.md`
@@ -364,7 +364,7 @@ Keep the top 3. RRF scores are close together (first place 1.00, fourth place 0.
 
 #### Step 6. Evaluation (about 3 h)
 
-This is the most important step for your CV. Do not skip it.
+This is the most important step: it shows whether the project works. Do not skip it.
 
 > Do step 6 only: evals/scenarios.json with 18 scenarios and evals/run.py. Follow PLAN.md step 6. Run the memory writer synchronously, use a fresh team_id for each scenario and mode, and write the results as a Markdown table to evals/results.md.
 
@@ -407,7 +407,7 @@ The dates keep the baseline fair: without them it could not tell old from new.
 
 Run every mode 3 times and report the average. Check a few answers by hand, because string checks can be wrong.
 
-**Done when:** `evals/results.md` has a table with real numbers. If `layered` does not win somewhere, report that and explain why. Honest results are a good interview story.
+**Done when:** `evals/results.md` has a table with real numbers. If `layered` does not win somewhere, report that and explain why.
 
 #### Step 7. README and CI (about 2.5 h)
 
@@ -435,8 +435,8 @@ Limitations to state openly:
 
 #### Step 8. Final check (about 30 min)
 
-- [ ] `git log --all --full-history -- .env` prints nothing
-- [ ] No real company names, services or incidents
+- [x] `git log --all --full-history -- .env` prints nothing
+- [x] No real company names, services or incidents
 - [ ] You can explain each file without looking at notes
 - [ ] The repo has a description and topics, and is pinned on your GitHub profile
 
@@ -451,9 +451,3 @@ Cut in this order:
 3. CI
 
 **Never cut:** the fact writer, the evaluation or the README. Those three make a complete project.
-
-## 10. CV line
-
-Fill this in only with numbers from `evals/results.md`:
-
-> Built a layered memory system for an LLM incident assistant (Python, FastAPI, Postgres/pgvector), reducing stale answers from **X%** to **Y%** against a vector-only baseline across 18 scripted scenarios.
