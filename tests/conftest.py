@@ -54,6 +54,7 @@ def new_team(client):
     with pool.connection() as conn:
         for team in teams:
             conn.execute("DELETE FROM facts WHERE team_id = %s", [team])
+            conn.execute("DELETE FROM episodes WHERE team_id = %s", [team])
             conn.execute("DELETE FROM sessions WHERE team_id = %s", [team])
 
 

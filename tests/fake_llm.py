@@ -13,6 +13,12 @@ class FakeLLM:
             "problem": ["checkout is down"], "tried_so_far": [], "findings": [], "decisions": [], "open_questions": []
         }
         self.summary_prompts = []  # what compaction sent
+        self.report_reply = {  # what closing a session gets
+            "title": "checkout-api failing with ERR-5021", "symptoms": "Payments failed.",
+            "root_cause": "Too many database connections.", "fix": "Raised the limit.", "importance": 0.8
+        }
+        self.report_prompts = []  # what closing a session sent
+        self.vectors = {}  # text -> embedding, for texts that need their own
         self.json_failures = 0  # how many times generate_json() fails first
         self.fail = False  # set to True to act like OpenAI is down
 
@@ -30,7 +36,10 @@ class FakeLLM:
         if schema.__name__ == "Summary":
             self.summary_prompts.append(messages[0]["content"])
             return schema.model_validate(self.summary_reply)
+        if schema.__name__ == "IncidentReport":
+            self.report_prompts.append(messages[0]["content"])
+            return schema.model_validate(self.report_reply)
         return schema.model_validate(self.json_reply)
 
     def embed(self, text):
-        return [0.1] * EMBED_DIM
+        return self.vectors.get(text, [0.1] * EMBED_DIM)

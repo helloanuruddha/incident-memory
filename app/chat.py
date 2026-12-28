@@ -7,7 +7,7 @@ from psycopg.rows import dict_row
 
 from app import llm
 from app.db import pool
-from app.memory import facts
+from app.memory import episodes, facts
 
 INSTRUCTIONS = """\
 You are an on-call assistant. You help engineers investigate and fix incidents.
@@ -18,7 +18,14 @@ about their services or past incidents, say so. Never make it up.
 You may get a summary of the earlier part of this conversation, and known facts about the \
 team's services as subject | attribute | value. If the summary and a fact disagree, trust the \
 fact. If the user's recent messages correct either one, trust the user.
+
+You may also get past incidents of this team. They were picked by a search, so some may have \
+nothing to do with the question. Use one only if it really matches, and give its date.
 """
+
+
+class SessionClosed(Exception):
+    """The incident is closed, so its session takes no new messages."""
 
 
 @dataclass
@@ -30,12 +37,14 @@ class Turn:
     message_id: int  # the saved user message
     facts_used: list[dict]
     summary_used: str
+    episodes_used: list[dict]
 
 
-def build_instructions(summary: str, team_facts: list[dict]) -> str:
+def build_instructions(summary: str, team_facts: list[dict], past_incidents: list[dict]) -> str:
     return (
         f"{INSTRUCTIONS}\n"
         f"KNOWN FACTS:\n{facts.as_text(team_facts)}\n\n"
+        f"PAST INCIDENTS:\n{episodes.as_text(past_incidents)}\n\n"
         f"SUMMARY OF EARLIER MESSAGES:\n{summary or '(none)'}"
     )
 
@@ -50,11 +59,13 @@ def reply(session_id: UUID, text: str) -> Turn | None:
     """Answer a message and save both sides. Returns None if the session does not exist."""
     with pool.connection() as conn:
         session = conn.execute(
-            "SELECT team_id, summary, summarized_upto FROM sessions WHERE id = %s", [session_id]
+            "SELECT team_id, summary, summarized_upto, closed_at FROM sessions WHERE id = %s", [session_id]
         ).fetchone()
         if session is None:
             return None
-        team_id, summary, summarized_upto = session
+        team_id, summary, summarized_upto, closed_at = session
+        if closed_at:
+            raise SessionClosed
         # Working memory: this session's messages that are not in the summary yet
         history = (
             conn.cursor(row_factory=dict_row)
@@ -67,8 +78,9 @@ def reply(session_id: UUID, text: str) -> Turn | None:
         # What any session of this team has learned
         team_facts = facts.current_facts(conn, team_id)
 
-    # The LLM call is slow, so no database connection is held while waiting.
-    instructions = build_instructions(summary, team_facts)
+    # The LLM calls are slow, so no database connection is held while waiting.
+    past_incidents = episodes.search(team_id, text)
+    instructions = build_instructions(summary, team_facts, past_incidents)
     answer = llm.generate(instructions, [*history, {"role": "user", "content": text}])
 
     # Saved together after the reply, so a failed call never leaves half a turn behind.
@@ -88,4 +100,4 @@ def reply(session_id: UUID, text: str) -> Turn | None:
             """,
             {"session": session_id, "team": team_id, "answer": answer},
         )
-    return Turn(answer, team_id, message_id, team_facts, summary)
+    return Turn(answer, team_id, message_id, team_facts, summary, past_incidents)

@@ -7,6 +7,37 @@ Built in 2-3 days with Claude CLI.
 
 ---
 
+## Progress (last updated 2026-12-28)
+
+- [x] Step 0: setup
+- [x] Step 1: skeleton and database
+- [x] Step 2: chat with working memory
+- [x] Step 3: fact writer
+- [x] Step 4: compaction
+- [x] Step 5: save and search incidents
+- [ ] Step 6: evaluation
+- [ ] Step 7: README and CI
+- [ ] Step 8: final check
+
+### Start here next time
+
+1. Start step 6.
+
+### Decisions made while building
+
+- A closed session takes no new messages (409), so its saved report cannot become outdated.
+- An incident report is written from all raw messages, not from the summary.
+- If the summary and a fact disagree, the fact wins.
+- Search weights are 0.97 relevance, 0.02 recency, 0.01 importance (first guess was 0.7 / 0.2 / 0.1), so an old perfect match is not pushed out by newer, weaker ones.
+
+### Known limits, for the README
+
+- Incident search uses only the latest message, so "has this happened before?" works less well than naming the error.
+- Search returns up to 3 incidents even when none match. The prompt tells the model to ignore unrelated ones.
+- The last 10 messages are always sent in full, so very long pastes can go over the token limit.
+
+---
+
 ## 1. Scope
 
 | Build | Do not build |
@@ -317,10 +348,10 @@ ORDER BY rrf DESC;
 ```python
 relevance = rrf / (2 / 61)            # scale to 0..1; RRF scores are tiny
 recency = 0.5 ** (age_days / 90)      # halves every 90 days
-final = 0.7 * relevance + 0.2 * recency + 0.1 * importance
+final = 0.97 * relevance + 0.02 * recency + 0.01 * importance
 ```
 
-Keep the top 3. The weights are a starting guess.
+Keep the top 3. RRF scores are close together (first place 1.00, fourth place 0.95), so recency and importance get small weights. With larger ones, a weak match from today beats a perfect match from 90 days ago.
 
 **Done when:** a new session asking "have we seen ERR-5021 before?" returns the old incident and its fix.
 

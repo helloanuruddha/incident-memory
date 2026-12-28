@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from app import chat
 from app.db import pool
 from app.llm import LLMError
-from app.memory import compact, facts
+from app.memory import compact, episodes, facts
 
 logger = logging.getLogger(__name__)
 
@@ -54,13 +54,34 @@ def create_session(body: NewSession):
 
 @app.post("/sessions/{session_id}/chat")
 def send_message(session_id: UUID, body: NewMessage, background: BackgroundTasks):
-    turn = chat.reply(session_id, body.message)
+    try:
+        turn = chat.reply(session_id, body.message)
+    except chat.SessionClosed:
+        raise HTTPException(status_code=409, detail="This incident is closed. Start a new session.") from None
     if turn is None:
         raise HTTPException(status_code=404, detail="Session not found")
     # These run after the reply is sent, one after the other, so the user does not wait
     background.add_task(facts.update_facts, turn.team_id, turn.message_id)
     background.add_task(compact.compact_if_needed, session_id)
-    return {"reply": turn.answer, "memories_used": {"facts": turn.facts_used, "summary": turn.summary_used}}
+    return {
+        "reply": turn.answer,
+        "memories_used": {
+            "facts": turn.facts_used,
+            "summary": turn.summary_used,
+            "episodes": turn.episodes_used,
+        },
+    }
+
+
+@app.post("/sessions/{session_id}/close")
+def close_session(session_id: UUID):
+    try:
+        episode = episodes.close_session(session_id)
+    except episodes.NothingToSave:
+        raise HTTPException(status_code=409, detail="This session has no messages to save") from None
+    if episode is None:
+        raise HTTPException(status_code=404, detail="Session not found")
+    return episode
 
 
 @app.get("/teams/{team_id}/facts")
